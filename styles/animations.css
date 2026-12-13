@@ -1,11 +1,112 @@
-/* Опишите в этом файле все keyframes для проекта и стили анимаций иконки Like.
+/* --- КНОПКИ --- */
+.button {
+    display: inline-block;
+    border: 2px solid var(--border-color);
+    background-color: transparent;
+    color: var(--border-color);
+    font-family: var(--accent-font);
+    font-size: 14px;
+    padding: 10px 20px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+}
 
-Будьте внимательны! Для корректной работы скриптов на этом сайте нужно, чтобы в HTML некоторые классы были названы особым образом:
-✦ like-icon — для svg-иконки анимированного сердца
-✦ card__like-button — для кнопки Like рядом с иконкой
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ is-liked — для обозначения состояния лайкнутой иконки в виде сердца
-✦ button__text — для обозначения текстового элемента внутри кнопки
+/* Эффект при наведении */
+.button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--border-color);
+    transform: translateX(-100%);
+    transition: transform 0.5s ease-in-out;
+    z-index: 0;
+}
 
-*/
+.button:hover::before {
+    transform: translateX(0);
+}
+
+.button span {
+    position: relative;
+    z-index: 1;
+    transition: color 0.3s ease;
+}
+
+.button:hover span {
+    color: #fff;
+}
+
+.button:focus {
+    outline: none;
+}
+
+.button:focus-visible {
+    box-shadow: 2px 2px 0 var(--accent-color);
+}
+
+/* Кнопка "Сохранить на память" */
+.save-button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.save-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.save-icon {
+    position: relative;
+    z-index: 1;
+    transition: fill 0.3s ease;
+}
+
+.save-button:hover .save-icon {
+    fill: #fff;
+}
+
+/* --- МОДАЛЬНОЕ ОКНО --- */
+.modal {
+    border: 2px solid var(--border-color);
+    padding: 0;
+    background: #fff;
+    max-width: 400px;
+    width: 100%;
+}
+
+.modal::backdrop {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.modal__content {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+}
+
+.modal__title {
+    font-family: var(--accent-font);
+    font-size: 24px;
+    margin: 0;
+    color: var(--border-color);
+}
+
+.modal__text {
+    font-size: 16px;
+    margin: 0;
+    color: var(--border-color);
+}
+
+.modal__close-btn {
+    margin-top: 10px;
+}
